@@ -13,6 +13,7 @@
                     <thead>
                         <tr>
                             <th>Date</th>
+                            <th>Grade</th>
                             <th>Result</th>
                             <th>Note</th>
                         </tr>
@@ -21,6 +22,7 @@
                         @forelse ($items as $item)
                             <tr>
                                 <td style="white-space: nowrap;">{{ $item->date }}</td>
+                                <td style="white-space: nowrap; color: {{ ['A+' => '#00E676', 'A' => '#4ADE80', 'B' => '#FACC15', 'C' => '#FB923C', 'D' => '#FB7185', 'F' => '#ff6b6b'][$item->grade] ?? '#e5e7eb' }}; font-weight: 600;">{{ $item->grade ?: '—' }}</td>
                                 <td style="white-space: nowrap;">
                                     <span class="{{ $item->result_r1 === 'WIN' || (is_numeric($item->result_r1) && (float) $item->result_r1 > 0) ? 'text-emerald-400' : ($item->result_r1 === 'LOSS' || (is_numeric($item->result_r1) && (float) $item->result_r1 < 0) ? 'text-rose-400' : '') }}">
                                         {{ $item->result_r1 ?: '—' }}
@@ -34,7 +36,7 @@
                                 <td>{!! nl2br(e($item->note ?: '—')) !!}</td>
                             </tr>
                             <tr>
-                                <td colspan="3" style="padding: 0;">
+                                <td colspan="4" style="padding: 0;">
                                     @if ($item->dimage || $item->dimage2)
                                         <div style="display: flex; flex-direction: column; gap: .75rem; padding: .75rem;">
                                             @if ($item->dimage)
@@ -54,7 +56,7 @@
                                 </td>
                             </tr>
                         @empty
-                            <tr><td colspan="3" class="text-center text-muted">ยังไม่มี setup ที่ไม่ใช่เกรด A+ ใน Journey นี้</td></tr>
+                            <tr><td colspan="4" class="text-center text-muted">ยังไม่มี setup ที่ไม่ใช่เกรด A+ ใน Journey นี้</td></tr>
                         @endforelse
                     </tbody>
                 </table>
