@@ -9,14 +9,14 @@
         <div class="box box-primary">
             <div class="box-body">
                 <div class="row">
-                    <div class="col-xs-12 col-md-8">
-                        <form method="GET" action="{{ url('journey') }}">
-                            @csrf
-                            <select class="form-control" name="select_journey_id" onchange="this.form.submit()">
-                                @foreach ($journeys as $journey)
-                                    <option value="{{ $journey->id }}" {{ $select_journey && $select_journey->id == $journey->id ? "selected" : "" }}>{{ $journey->name }}</option>
-                                @endforeach
-                            </select>
+                    <div class="col-xs-12">
+                        <form method="GET" action="{{ url('journey') }}" class="w-full md:w-1/2">
+                                @csrf
+                                <select class="form-control" name="select_journey_id" onchange="this.form.submit()">
+                                    @foreach ($journeys as $journey)
+                                        <option value="{{ $journey->id }}" {{ $select_journey && $select_journey->id == $journey->id ? "selected" : "" }}>{{ $journey->name }}</option>
+                                    @endforeach
+                                </select>
                         </form>
                         @if ($select_journey)
                             @include('journey.summary.snr')
@@ -24,13 +24,27 @@
                     </div>
 
                     @if ($select_journey)
-                        <div class="col-xs-12 col-md-4" style="margin-top: 15px;">
+                        <div class="col-xs-12 col-md-2" style="margin-top: 15px;">
+                            <div class="flex flex-wrap gap-2">
+                                <a href="{{ url('calendar/'.$select_journey->id) }}" class="inline-flex items-center rounded-md bg-sky-600 px-3 py-2 text-white hover:bg-sky-500" target="_blank" rel="noopener" aria-label="Calendar" title="Calendar"><span class="fas fa-calendar"></span></a>
+                                <a href="{{ url('journey/chart/'.$select_journey->id) }}" class="inline-flex items-center rounded-md bg-amber-600 px-3 py-2 text-white hover:bg-amber-500" target="_blank" rel="noopener" aria-label="Performance charts" title="Performance charts"><i class="fas fa-chart-line"></i></a>
+                                <a href="{{ url('journey/'.$select_journey->id.'/a-plus') }}" class="inline-flex items-center rounded-md bg-emerald-600 px-3 py-2 text-white hover:bg-emerald-500" target="_blank" rel="noopener" aria-label="A+ setups" title="A+ setups"><span class="font-bold">A+</span></a>
+                                <a href="{{ url('journey/'.$select_journey->id.'/other-setups') }}" class="inline-flex items-center rounded-md bg-violet-600 px-3 py-2 text-white hover:bg-violet-500" target="_blank" rel="noopener" aria-label="Setups other than A+" title="Setups other than A+"><span class="font-bold">≠ A+</span></a>
+                            </div>
+                        </div>
+                        <div class="col-xs-12 col-md-4 flex items-start justify-center text-center" style="margin-top: 15px;">
+                            <div class="space-y-1 text-sm font-semibold text-rose-400">
+                                <p>*** Execution Performance NOT Trading Performance ***</p>
+                                <p>*** Drawdown is just an operating expense ***</p>
+                            </div>
+                        </div>
+                        <div class="col-xs-12 col-md-6" style="margin-top: 15px;">
                             <form id="note_from" method="POST" action="{{ url('journey/note') }}">
                                 @csrf
                                 <input type="hidden" name="journey_id" value="{{ $select_journey->id }}" />
-                                <textarea class="form-control" name="note" rows="8">{{ $select_journey->note }}</textarea>
+                                <textarea class="form-control" name="note" rows="10" style="resize: vertical;">{{ $select_journey->note }}</textarea>
                             </form>
-                            <button type="button" class="btn btn-primary btn-block" style="margin-top: 8px;"
+                            <button type="button" class="btn btn-primary" style="margin-top: 8px;"
                                 onClick="javascript: document.getElementById('note_from').submit();">
                                 <span class="fas fa-save"></span> Save Note
                             </button>
