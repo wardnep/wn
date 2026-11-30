@@ -106,7 +106,7 @@ use App\Models\JourneyItem;
     <div class="rounded-lg border border-gray-700 bg-gray-800 p-3">Losing Streak <b class="ml-1" style="color: {{ $metricColor($max_losing_streak, 1, 6) }}">{{ $max_losing_streak }}</b></div>
     <div class="rounded-lg border border-gray-700 bg-gray-800 p-3">Win <b class="text-emerald-400">{{ $win }}</b> <span class="text-gray-500">/</span> Loss <b class="text-rose-400">{{ $loss }}</b></div>
     <div class="rounded-lg border border-gray-700 bg-gray-800 p-3">Orders/Day <b class="ml-1 text-white">{{ $obd }}</b></div>
-    <div class="rounded-lg border border-gray-700 bg-gray-800 p-3">Expectancy <b class="ml-1" style="color: {{ $metricColor($expectancy, 1, 0) }}">{{ number_format($expectancy, 2) }}</b></div>
+    <div class="rounded-lg border border-gray-700 bg-gray-800 p-3">Expectancy <b class="ml-1" style="color: {{ $metricColor($expectancy, 0.5, 0) }}">{{ number_format($expectancy, 2) }}</b></div>
     <div class="rounded-lg border border-gray-700 bg-gray-800 p-3">DD <b class="ml-1" style="color: {{ $metricColor($dd, 0, 10) }}">{{ $dd }}R</b></div>
     <div class="rounded-lg border border-gray-700 bg-gray-800 p-3">Profit Factor <b class="ml-1" style="color: {{ $metricColor($pf, 2.5, 0.8) }}">{{ number_format($pf, 2) }}</b></div>
     <div class="rounded-lg border border-gray-700 bg-gray-800 p-3 whitespace-nowrap">Recovery Factor <b class="ml-1" style="color: {{ $metricColor($rf, 3, 0) }}">{{ number_format($rf, 2) }}</b></div>
