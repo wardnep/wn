@@ -29,7 +29,7 @@
                                 <a href="{{ url('calendar/'.$select_journey->id) }}" class="inline-flex items-center rounded-md bg-sky-600 px-3 py-2 text-white hover:bg-sky-500" target="_blank" rel="noopener" aria-label="Calendar" title="Calendar"><span class="fas fa-calendar"></span></a>
                                 <a href="{{ url('journey/chart/'.$select_journey->id) }}" class="inline-flex items-center rounded-md bg-amber-600 px-3 py-2 text-white hover:bg-amber-500" target="_blank" rel="noopener" aria-label="Performance charts" title="Performance charts"><i class="fas fa-chart-line"></i></a>
                                 <a href="{{ url('journey/'.$select_journey->id.'/a-plus') }}" class="inline-flex items-center rounded-md bg-emerald-600 px-3 py-2 text-white hover:bg-emerald-500" target="_blank" rel="noopener" aria-label="A+ setups" title="A+ setups"><span class="font-bold">A+</span></a>
-                                <a href="{{ url('journey/'.$select_journey->id.'/other-setups') }}" class="inline-flex items-center rounded-md bg-violet-600 px-3 py-2 text-white hover:bg-violet-500" target="_blank" rel="noopener" aria-label="Setups other than A+" title="Setups other than A+"><span class="font-bold">≠ A+</span></a>
+                                <a href="{{ url('journey/'.$select_journey->id.'/other-setups') }}" class="inline-flex items-center rounded-md bg-violet-600 px-3 py-2 text-white hover:bg-violet-500" target="_blank" rel="noopener" aria-label="Setups other than A+" title="Setups other than A+"><span class="font-bold">> A+</span></a>
                             </div>
                         </div>
                         <div class="col-xs-12 col-md-4 flex items-start justify-start text-left" style="margin-top: 15px;">
