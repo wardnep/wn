@@ -87,7 +87,7 @@
         <div class="box box-info">
             <div class="box-header"><h3 class="box-title">Time Alerts (เวลาประเทศไทย)</h3></div>
             <div class="box-body">
-                <p>เมื่อเปิดใช้งาน ระบบจะแจ้งเตือนเวลา :04:30, :09:30, :14:30, ... ซึ่งเป็น 30 วินาทีก่อนแท่ง 5m ปิด</p>
+                <p>เมื่อเปิดใช้งาน ระบบจะแจ้งเตือนเวลา :04:45, :09:45, :14:45, ... ซึ่งเป็น 45 วินาทีก่อนแท่ง 5m ปิด</p>
                 <form id="time-alert-toggle-form" method="POST" action="{{ url('alert/time/toggle') }}">
                     @csrf
                     <input type="hidden" name="enabled" id="time-alert-enabled" value="{{ $time_alert_enabled ? 1 : 0 }}">
