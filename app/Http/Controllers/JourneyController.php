@@ -176,6 +176,19 @@ class JourneyController extends Controller
         return view('journey.a-plus', compact('journey', 'items'));
     }
 
+    public function otherSetups($journey_id)
+    {
+        $journey = Journey::withTrashed()->findOrFail($journey_id);
+        $items = JourneyItem::where('journey_id', $journey_id)
+            ->where(function ($query) {
+                $query->whereNull('grade')->orWhere('grade', '!=', 'A+');
+            })
+            ->orderByDesc('id')
+            ->paginate(1);
+
+        return view('journey.other-setups', compact('journey', 'items'));
+    }
+
     public function default($journey_id)
     {
         Journey::query()->update(['default' => false]);
