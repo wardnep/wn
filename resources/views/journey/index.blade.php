@@ -32,7 +32,7 @@
                                 <a href="{{ url('journey/'.$select_journey->id.'/other-setups') }}" class="inline-flex items-center rounded-md bg-violet-600 px-3 py-2 text-white hover:bg-violet-500" target="_blank" rel="noopener" aria-label="Setups other than A+" title="Setups other than A+"><span class="font-bold">≠ A+</span></a>
                             </div>
                         </div>
-                        <div class="col-xs-12 col-md-4 flex items-start justify-center text-center" style="margin-top: 15px;">
+                        <div class="col-xs-12 col-md-4 flex items-start justify-start text-left" style="margin-top: 15px;">
                             <div class="space-y-1 text-sm font-semibold text-rose-400">
                                 <p>*** Execution Performance NOT Trading Performance ***</p>
                                 <p>*** Drawdown is just an operating expense ***</p>
