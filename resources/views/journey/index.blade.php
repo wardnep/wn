@@ -80,19 +80,27 @@
                                                 <input type="text" name="date" form="journey-item-form" class="form-control" value="{{ $edit_journey_item ? $edit_journey_item->date : $default_date }}" />
                                             </td>
                                             <td width="100px">
-                                                <select class="form-control" name="position" form="journey-item-form">
-                                                    <option {{ $edit_journey_item && $edit_journey_item->position == 'BUY' ? 'selected' : '' }}>BUY</option>
-                                                    <option {{ $edit_journey_item && $edit_journey_item->position == 'SELL' ? 'selected' : '' }}>SELL</option>
+                                                <select class="form-control" name="position" form="journey-item-form" style="color: {{ $edit_journey_item && $edit_journey_item->position == 'SELL' ? '#dc2626' : '#15803d' }}; font-weight: bold;" onchange="this.style.color = this.options[this.selectedIndex].dataset.color;">
+                                                    <option value="BUY" data-color="#15803d" style="color: #15803d;" {{ !$edit_journey_item || $edit_journey_item->position == 'BUY' ? 'selected' : '' }}>BUY</option>
+                                                    <option value="SELL" data-color="#dc2626" style="color: #dc2626;" {{ $edit_journey_item && $edit_journey_item->position == 'SELL' ? 'selected' : '' }}>SELL</option>
                                                 </select>
                                             </td>
                                             <td width="100px">
-                                                <select class="form-control" name="result_r1" form="journey-item-form">
-                                                    <option {{ $edit_journey_item && $edit_journey_item->result_r1 == 'WIN' ? 'selected' : '' }}>WIN</option>
-                                                    <option {{ $edit_journey_item && $edit_journey_item->result_r1 == 'LOSS' ? 'selected' : '' }}>LOSS</option>
+                                                <select class="form-control" name="result_r1" form="journey-item-form" style="color: {{ $edit_journey_item && $edit_journey_item->result_r1 == 'LOSS' ? '#dc2626' : '#15803d' }}; font-weight: bold;" onchange="this.style.color = this.options[this.selectedIndex].dataset.color;">
+                                                    <option value="WIN" data-color="#15803d" style="color: #15803d;" {{ !$edit_journey_item || $edit_journey_item->result_r1 == 'WIN' ? 'selected' : '' }}>WIN</option>
+                                                    <option value="LOSS" data-color="#dc2626" style="color: #dc2626;" {{ $edit_journey_item && $edit_journey_item->result_r1 == 'LOSS' ? 'selected' : '' }}>LOSS</option>
                                                 </select>
                                             </td>
                                             <td colspan="2">
-                                                <input type="text" name="grade" form="journey-item-form" class="form-control" value="{{ $edit_journey_item ? $edit_journey_item->grade : '' }}" />
+                                                @php
+                                                    $grade_colors = ['A+' => '#15803d', 'A' => '#2563eb', 'B' => '#0f766e', 'C' => '#ca8a04', 'D' => '#ea580c', 'F' => '#dc2626'];
+                                                    $current_grade = $edit_journey_item && isset($grade_colors[$edit_journey_item->grade]) ? $edit_journey_item->grade : 'A+';
+                                                @endphp
+                                                <select name="grade" form="journey-item-form" class="form-control" style="color: {{ $grade_colors[$current_grade] }}; font-weight: bold;" onchange="this.style.color = this.options[this.selectedIndex].dataset.color;">
+                                                    @foreach ($grade_colors as $grade => $color)
+                                                        <option value="{{ $grade }}" data-color="{{ $color }}" style="color: {{ $color }};" {{ $current_grade == $grade ? 'selected' : '' }}>{{ $grade }}</option>
+                                                    @endforeach
+                                                </select>
                                             </td>
                                             <td colspan="2">
                                                 {{-- <input type="file" name="image" /> --}}
