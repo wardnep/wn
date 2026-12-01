@@ -65,7 +65,7 @@
                             </form>
                             <button type="button" class="btn btn-primary" style="margin-top: 8px;"
                                 onClick="javascript: document.getElementById('note_from').submit();">
-                                <span class="fas fa-save"></span> Save Note
+                                <span class="fas fa-save"></span>
                             </button>
                         </div>
                     @endif
@@ -129,18 +129,18 @@
                                             </td>
                                         </tr>
                                         <tr>
-                                            <td colspan="6">
+                                            <td colspan="8">
                                                 <textarea class="form-control" name="note" form="journey-item-form" rows="3">{{ $edit_journey_item ? $edit_journey_item->note : '' }}</textarea>
                                             </td>
                                         </tr>
                                     <tr>
-                                        <td width="150px"><b>Date</b></td>
-                                        <td><b>Position</b></td>
-                                        <td><b>Result</b></td>
-                                        <td><b>Grade</b></td>
-                                        <td><b>Image</b></td>
-                                        <td><b>Note</b></td>
-                                        <td width="200px"></td>
+                                        <th>Date</th>
+                                        <th>Position</th>
+                                        <th>Result</th>
+                                        <th>Grade</th>
+                                        <th>Image</th>
+                                        <th colspan="2">Note</th>
+                                        <th></th>
                                     </tr>
                                     @foreach ($journey_items as $item)
                                         @if ($edit_journey_item && $edit_journey_item->id == $item->id)
@@ -162,7 +162,7 @@
                                                     <img src="{{ $item->dimage }}" width="50px" title="{{ $item->note }}" />
                                                 </a>
                                             </td>
-                                            <td>{!! nl2br(e($item->note)) !!}</td>
+                                            <td colspan="2">{!! nl2br(e($item->note)) !!}</td>
                                             <td style="white-space: nowrap;">
                                                 @if (!$is_edit)
                                                     <a href="{{ url('journey/' . $select_journey->id . "/" . $item->id . '?page=' . $journey_items->currentPage()) }}" class="btn btn-success">
