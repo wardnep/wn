@@ -4,25 +4,6 @@
     Trading Journey - {{ $total }}
 @endsection
 
-@section('css')
-    <style>
-        .journey-items-scroll {
-            overflow-x: auto;
-            -webkit-overflow-scrolling: touch;
-        }
-
-        .journey-items-table {
-            width: max-content !important;
-            min-width: 100%;
-        }
-
-        .journey-items-table th,
-        .journey-items-table td {
-            white-space: nowrap;
-        }
-    </style>
-@endsection
-
 @section('content')
     <section class="content">
         <div class="box box-primary">
@@ -85,14 +66,14 @@
                         @endphp
 
                         {{-- Add / Edit item form (kept inside table-responsive so its row scrolls too) --}}
-                        <div class="table-responsive journey-items-scroll">
+                        <div class="table-responsive">
                             <form id="journey-item-form" method="POST" action="{{ url('journey') }}" enctype="multipart/form-data">
                                 @csrf
                                 <input type="hidden" name="select_journey_id" value="{{ $select_journey ? $select_journey->id : 0 }}" />
                                 <input type="hidden" name="edit_journey_item_id" value="{{ $edit_journey_item ? $edit_journey_item->id : 0  }}" />
                                 <input type="hidden" name="page" value="{{ $journey_items->currentPage() }}" />
                             </form>
-                            <table class="table table-bordered table-striped journey-items-table" style="min-width: 700px;">
+                            <table class="table table-bordered table-striped" style="width: 100%; min-width: 700px;">
                                 <tbody>
                                         <tr>
                                             <td style="min-width: 130px;">
