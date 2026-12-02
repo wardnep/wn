@@ -72,7 +72,7 @@
                             <div class="flex flex-wrap items-center justify-between gap-2" style="margin-bottom: 12px;">
                                 @if (!$edit_journey_item)
                                     <button type="button" class="btn btn-primary" onclick="document.getElementById('journey-create-modal').showModal()">
-                                        <span class="fas fa-plus"></span> Create
+                                        <span class="fas fa-plus"></span> Journey
                                     </button>
                                 @endif
                                 <form method="GET" action="{{ url('journey') }}" class="flex flex-wrap items-center gap-2" style="margin-left: auto;">
