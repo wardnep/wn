@@ -67,14 +67,41 @@
 
                         {{-- Add / Edit item form (kept inside table-responsive so its row scrolls too) --}}
                         <div class="table-responsive">
+                            @if (!$edit_journey_item)
+                                <button type="button" class="btn btn-primary" style="margin-bottom: 12px;" onclick="document.getElementById('journey-create-modal').showModal()">
+                                    <span class="fas fa-plus"></span> Create
+                                </button>
+                            @endif
                             <form id="journey-item-form" method="POST" action="{{ url('journey') }}" enctype="multipart/form-data">
                                 @csrf
                                 <input type="hidden" name="select_journey_id" value="{{ $select_journey ? $select_journey->id : 0 }}" />
                                 <input type="hidden" name="edit_journey_item_id" value="{{ $edit_journey_item ? $edit_journey_item->id : 0  }}" />
                                 <input type="hidden" name="page" value="{{ $journey_items->currentPage() }}" />
                             </form>
+                            @if (!$edit_journey_item)
+                                <dialog id="journey-create-modal" style="width: min(560px, calc(100% - 2rem)); max-height: 90vh; overflow: auto; border: 1px solid #4b5563; border-radius: .75rem; background: #1f2937; color: #e5e7eb; padding: 1.25rem;">
+                                    <form method="dialog" style="text-align: right; margin-bottom: 8px;">
+                                        <button type="submit" class="btn btn-default" aria-label="Close">&times;</button>
+                                    </form>
+                                    <h2 style="font-size: 1.25rem; font-weight: 600; margin: 0 0 1rem;">Create journey item</h2>
+                                    <div style="display: grid; gap: 12px;">
+                                        <label>Date<input type="text" name="date" form="journey-item-form" class="form-control" value="{{ $default_date }}" /></label>
+                                        <label>Position<select class="form-control" name="position" form="journey-item-form" style="color: #15803d; font-weight: bold;" onchange="this.style.color = this.options[this.selectedIndex].dataset.color;"><option value="BUY" data-color="#15803d" style="color: #15803d;" selected>BUY</option><option value="SELL" data-color="#dc2626" style="color: #dc2626;">SELL</option></select></label>
+                                        <label>Result<select class="form-control" name="result_r1" form="journey-item-form" style="color: #15803d; font-weight: bold;" onchange="this.style.color = this.options[this.selectedIndex].dataset.color;"><option value="WIN" data-color="#15803d" style="color: #15803d;" selected>WIN</option><option value="LOSS" data-color="#dc2626" style="color: #dc2626;">LOSS</option></select></label>
+                                        @php $grade_colors = ['A+' => '#15803d', 'A' => '#2563eb', 'B' => '#0f766e', 'C' => '#ca8a04', 'D' => '#ea580c', 'F' => '#dc2626']; @endphp
+                                        <label>Grade<select name="grade" form="journey-item-form" class="form-control" style="color: #15803d; font-weight: bold;" onchange="this.style.color = this.options[this.selectedIndex].dataset.color;">@foreach ($grade_colors as $grade => $color)<option value="{{ $grade }}" data-color="{{ $color }}" style="color: {{ $color }};" {{ $grade == 'A+' ? 'selected' : '' }}>{{ $grade }}</option>@endforeach</select></label>
+                                        <label>Image<input type="text" name="image" form="journey-item-form" class="form-control" /></label>
+                                        <label>Note<textarea class="form-control" name="note" form="journey-item-form" rows="4"></textarea></label>
+                                    </div>
+                                    <div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 1rem;">
+                                        <button type="button" class="btn btn-default" onclick="document.getElementById('journey-create-modal').close()">Cancel</button>
+                                        <button type="submit" form="journey-item-form" class="btn btn-primary"><span class="fas fa-save"></span> Save</button>
+                                    </div>
+                                </dialog>
+                            @endif
                             <table class="table table-bordered table-striped" style="width: 100%; min-width: 700px;">
                                 <tbody>
+                                        @if ($edit_journey_item)
                                         <tr>
                                             <td style="min-width: 130px;">
                                                 <input type="text" name="date" form="journey-item-form" class="form-control" value="{{ $edit_journey_item ? $edit_journey_item->date : $default_date }}" />
@@ -122,6 +149,7 @@
                                                 <textarea class="form-control" name="note" form="journey-item-form" rows="3">{{ $edit_journey_item ? $edit_journey_item->note : '' }}</textarea>
                                             </td>
                                         </tr>
+                                        @endif
                                     <tr>
                                         <th>Date</th>
                                         <th>Position</th>
