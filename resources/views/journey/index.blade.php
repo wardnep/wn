@@ -44,10 +44,12 @@
                                 <input type="hidden" name="journey_id" value="{{ $select_journey->id }}" />
                                 <textarea class="form-control" name="note" rows="10" style="resize: vertical;">{{ $select_journey->note }}</textarea>
                             </form>
-                            <button type="button" class="btn btn-primary" style="margin-top: 8px;"
-                                onClick="javascript: document.getElementById('note_from').submit();">
-                                <span class="fas fa-save"></span>
-                            </button>
+                            <div class="flex justify-end" style="margin-top: 8px;">
+                                <button type="button" class="btn btn-primary"
+                                    onClick="javascript: document.getElementById('note_from').submit();">
+                                    <span class="fas fa-save"></span>
+                                </button>
+                            </div>
                         </div>
                     @endif
                 </div>
