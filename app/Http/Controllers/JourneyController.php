@@ -37,6 +37,10 @@ class JourneyController extends Controller
         $edit_journey_item = JourneyItem::find($request->edit_journey_item_id);
 
         $query = JourneyItem::where('journey_id', $select_journey_id)->orderByDesc('id');
+        $keyword = trim((string) $request->query('keyword', ''));
+        if ($keyword !== '') {
+            $query->where('note', 'like', '%' . $keyword . '%');
+        }
 
         $item_per_page = 50;
 
@@ -47,7 +51,7 @@ class JourneyController extends Controller
         $default_size = '';
         $total = JourneyItem::count();
 
-        return view('journey.index', compact('journeys', 'select_journey', 'journey_items', 'edit_journey_item', 'default_date', 'default_size', 'sort_column', 'sort_direction', 'total', 'last_page'));
+        return view('journey.index', compact('journeys', 'select_journey', 'journey_items', 'edit_journey_item', 'default_date', 'default_size', 'sort_column', 'sort_direction', 'total', 'last_page', 'keyword'));
     }
 
     public function storeOrUpdate(Request $request)

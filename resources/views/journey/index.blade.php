@@ -67,11 +67,21 @@
 
                         {{-- Add / Edit item form (kept inside table-responsive so its row scrolls too) --}}
                         <div class="table-responsive">
-                            @if (!$edit_journey_item)
-                                <button type="button" class="btn btn-primary" style="margin-bottom: 12px;" onclick="document.getElementById('journey-create-modal').showModal()">
-                                    <span class="fas fa-plus"></span> Create
-                                </button>
-                            @endif
+                            <div class="flex flex-wrap items-center justify-between gap-2" style="margin-bottom: 12px;">
+                                @if (!$edit_journey_item)
+                                    <button type="button" class="btn btn-primary" onclick="document.getElementById('journey-create-modal').showModal()">
+                                        <span class="fas fa-plus"></span> Create
+                                    </button>
+                                @endif
+                                <form method="GET" action="{{ url('journey') }}" class="flex flex-wrap items-center gap-2" style="margin-left: auto;">
+                                    <input type="hidden" name="select_journey_id" value="{{ $select_journey ? $select_journey->id : 0 }}" />
+                                    <input type="search" name="keyword" class="form-control" style="width: 240px;" value="{{ $keyword }}" placeholder="ค้นหาคำใน note" aria-label="ค้นหาคำใน note" />
+                                    <button type="submit" class="btn btn-primary"><span class="fas fa-search"></span> ค้นหา</button>
+                                    @if ($keyword !== '')
+                                        <a href="{{ url('journey?select_journey_id=' . ($select_journey ? $select_journey->id : 0)) }}" class="btn btn-default">ล้าง</a>
+                                    @endif
+                                </form>
+                            </div>
                             <form id="journey-item-form" method="POST" action="{{ url('journey') }}" enctype="multipart/form-data">
                                 @csrf
                                 <input type="hidden" name="select_journey_id" value="{{ $select_journey ? $select_journey->id : 0 }}" />
@@ -198,13 +208,14 @@
 
                         <div class="text-center text-sm-right" style="overflow-x: auto;">
                             {{ $journey_items->appends([
-                                'select_journey_id' => $select_journey ? $select_journey->id : 0
+                                'select_journey_id' => $select_journey ? $select_journey->id : 0,
+                                'keyword' => $keyword,
                             ])->links() }}
                         </div>
                         <br />
                         @if (isset($page) && $page < $last_page)
                             <div class="text-center text-sm-right">
-                                <a href="https://wn.in.th/journey?select_journey_id={{ $select_journey->id }}&amp;page={{ $last_page }}" rel="next" class="btn btn-default">
+                                <a href="{{ url('journey?select_journey_id=' . $select_journey->id . '&page=' . $last_page . '&keyword=' . urlencode($keyword)) }}" rel="next" class="btn btn-default">
                                     Last »
                                 </a>
                             </div>
