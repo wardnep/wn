@@ -46,6 +46,12 @@ Requirements: Docker Engine and Docker Compose v2.
 
 The app container connects directly to the MySQL host configured in `.env`; Compose does not start a database or publish a MySQL port. The web port is bound to `127.0.0.1`, so only this machine can access it. `.env` is excluded from Git: each developer creates their own copy, app key, and database credentials. Share any common database credentials through your team's secure channel, not in the repository. Run migrations only after confirming that `.env` points to a database you intend to change. To stop the app, run `docker compose down`.
 
+## Deploy with Envoy
+
+The production task in `Envoy.blade.php` builds and runs `docker-compose.prod.yml` on the VM. Install Docker Engine and the Compose plugin on the VM once, and prepare `/var/www/wn/env` with production settings before the first deploy. The task runs migrations with `--force` against the database configured in that file. Production storage persists in a named Docker volume.
+
+The production container listens on `127.0.0.1:8000`; configure the VM's existing web server to proxy requests to that address. Envoy keeps the existing SSH and repository settings in `Envoy.blade.php`.
+
 ## Learning Laravel
 
 Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
