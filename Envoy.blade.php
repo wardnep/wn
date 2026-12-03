@@ -15,19 +15,19 @@
 @endstory
 
 @task('deploy-release', ['on' => 'prod'])
-	cd /var/www/wn
-	release=$(date +%Y%m%d%H%M%S)
-	GIT_SSH_COMMAND="ssh -i ~/.ssh/id_ed25519_deploy -o StrictHostKeyChecking=no" \
-	git clone git@github.com:wardnep/wn.git $release
-	cd $release
-	php8.3 "$(command -v composer)" install --quiet --no-interaction --prefer-dist
-	ln -s ../env .env
-	rm -rf storage
-	ln -s ../storage storage
-	php8.3 artisan migrate --no-interaction
-	php8.3 artisan optimize
-	php8.3 artisan config:clear
-  	cd ..
-	ln -sfn $release current
-	find . -maxdepth 1 -name "2*" | sort | head -n -2 | xargs rm -Rf
+    set -e
+    cd /var/www/wn
+    release=$(date +%Y%m%d%H%M%S)
+    GIT_SSH_COMMAND="ssh -i ~/.ssh/id_ed25519_deploy -o StrictHostKeyChecking=no" \
+        git clone git@github.com:wardnep/wn.git "$release"
+    cd "$release"
+    ln -s ../env .env
+
+    docker compose -p wn -f docker-compose.prod.yml build --pull
+    docker compose -p wn -f docker-compose.prod.yml run --rm app php artisan migrate --force
+    docker compose -p wn -f docker-compose.prod.yml up -d --remove-orphans
+
+    cd /var/www/wn
+    ln -sfn "$release" current
+    find . -mindepth 1 -maxdepth 1 -type d -name '20*' | sort | head -n -2 | xargs -r rm -rf
 @endtask

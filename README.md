@@ -21,6 +21,31 @@ Laravel is a web application framework with expressive, elegant syntax. We belie
 
 Laravel is accessible, powerful, and provides tools required for large, robust applications.
 
+## Run with Docker
+
+Requirements: Docker Engine and Docker Compose v2.
+
+1. Create your local environment file and set its MySQL connection details. `DB_HOST` must be reachable from Docker; `127.0.0.1` inside the app container means the container itself.
+
+   ```sh
+   cp .env.example .env
+   ```
+
+2. Build the image and generate a local app key:
+
+   ```sh
+   docker compose build
+   docker compose run --rm app php artisan key:generate
+   ```
+
+3. Start the app and open <http://localhost:8000>:
+
+   ```sh
+   docker compose up -d
+   ```
+
+The app container connects directly to the MySQL host configured in `.env`; Compose does not start a database or publish a MySQL port. The web port is bound to `127.0.0.1`, so only this machine can access it. `.env` is excluded from Git: each developer creates their own copy, app key, and database credentials. Share any common database credentials through your team's secure channel, not in the repository. Run migrations only after confirming that `.env` points to a database you intend to change. To stop the app, run `docker compose down`.
+
 ## Learning Laravel
 
 Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
