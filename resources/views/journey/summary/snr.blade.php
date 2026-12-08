@@ -26,6 +26,8 @@ use App\Models\JourneyItem;
     // Streak
     $max_losing_streak = 0;
     $current_losing_streak = 0;
+    $max_winning_streak = 0;
+    $current_winning_streak = 0;
     foreach ($items as $item) {
         //
         //
@@ -54,9 +56,14 @@ use App\Models\JourneyItem;
                 $max_losing_streak,
                 $current_losing_streak
             );
+            $current_winning_streak = 0;
         } else {
-            // เจอ win รีเซ็ต
             $current_losing_streak = 0;
+            $current_winning_streak++;
+            $max_winning_streak = max(
+                $max_winning_streak,
+                $current_winning_streak
+            );
         }
     }
 
@@ -103,11 +110,11 @@ use App\Models\JourneyItem;
 <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
     <div class="rounded-lg border border-gray-700 bg-gray-800 p-3">Total <b class="ml-1 text-white">{{ $total }}</b></div>
     <div class="rounded-lg border border-gray-700 bg-gray-800 p-3">Win Rate <b class="ml-1" style="color: {{ $metricColor($win_rate * 100, 60, 30) }}">{{ number_format($win_rate * 100, 2) }}%</b></div>
-    <div class="rounded-lg border border-gray-700 bg-gray-800 p-3">Losing Streak <b class="ml-1" style="color: {{ $metricColor($max_losing_streak, 1, 6) }}">{{ $max_losing_streak }}</b></div>
+    <div class="rounded-lg border border-gray-700 bg-gray-800 p-3">Losing Streak <b class="ml-1" style="color: {{ $metricColor($max_losing_streak, 1, 6) }}">{{ $max_losing_streak }}</b><span class="mx-2 text-gray-500">|</span>DD <b class="ml-1" style="color: {{ $metricColor($dd, 0, 10) }}">{{ $dd }}R</b></div>
+    <div class="rounded-lg border border-gray-700 bg-gray-800 p-3">Win Streak <b class="ml-1 text-emerald-400">{{ $max_winning_streak }}</b> <span class="ml-1 text-gray-400">(current: {{ $current_winning_streak }})</span></div>
     <div class="rounded-lg border border-gray-700 bg-gray-800 p-3">Win <b class="text-emerald-400">{{ $win }}</b> <span class="text-gray-500">/</span> Loss <b class="text-rose-400">{{ $loss }}</b></div>
     <div class="rounded-lg border border-gray-700 bg-gray-800 p-3">Orders/Day <b class="ml-1 text-white">{{ $obd }}</b></div>
     <div class="rounded-lg border border-gray-700 bg-gray-800 p-3">Expectancy <b class="ml-1" style="color: {{ $metricColor($expectancy, 0.5, 0) }}">{{ number_format($expectancy, 2) }}</b></div>
-    <div class="rounded-lg border border-gray-700 bg-gray-800 p-3">DD <b class="ml-1" style="color: {{ $metricColor($dd, 0, 10) }}">{{ $dd }}R</b></div>
     <div class="rounded-lg border border-gray-700 bg-gray-800 p-3">Profit Factor <b class="ml-1" style="color: {{ $metricColor($pf, 2.5, 0.8) }}">{{ number_format($pf, 2) }}</b></div>
     <div class="rounded-lg border border-gray-700 bg-gray-800 p-3 whitespace-nowrap">Recovery Factor <b class="ml-1" style="color: {{ $metricColor($rf, 3, 0) }}">{{ number_format($rf, 2) }}</b></div>
     <div class="rounded-lg border border-gray-700 bg-gray-800 p-3">Total R <b class="ml-1 text-white">{{ $total * $expectancy }}</b></div>
