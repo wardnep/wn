@@ -36,6 +36,7 @@
                             <div class="space-y-1 text-sm font-semibold text-rose-400">
                                 <p>*** Execution Performance NOT Trading Performance ***</p>
                                 <p>*** Drawdown is just an operating expense ***</p>
+                                <p>*** Missing a setup won't blow your account, but chasing one will. ***</p>
                             </div>
                         </div>
                         <div class="col-xs-12 col-md-6" style="margin-top: 15px;">
