@@ -115,6 +115,7 @@ class JourneyController extends Controller
         $item->result_r1 = $request->result_r1 ?: 0;
         $item->result_r2 = $request->result_r2 ?: 0;
         $item->grade = $request->grade ?: '';
+        $item->has_news = $request->boolean('has_news');
         $item->strategy = $request->strategy ?: '';
         $item->note = $request->note ?: '';
         $item->save();

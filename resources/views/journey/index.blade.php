@@ -103,6 +103,8 @@
                                         <label>Result<select class="form-control" name="result_r1" form="journey-item-form" style="color: #15803d; font-weight: bold;" onchange="this.style.color = this.options[this.selectedIndex].dataset.color;"><option value="WIN" data-color="#15803d" style="color: #15803d;" selected>WIN</option><option value="LOSS" data-color="#dc2626" style="color: #dc2626;">LOSS</option></select></label>
                                         @php $grade_colors = ['A+' => '#15803d', 'A' => '#2563eb', 'B' => '#0f766e', 'C' => '#ca8a04', 'D' => '#ea580c', 'F' => '#dc2626']; @endphp
                                         <label>Grade<select name="grade" form="journey-item-form" class="form-control" style="color: #15803d; font-weight: bold;" onchange="this.style.color = this.options[this.selectedIndex].dataset.color;">@foreach ($grade_colors as $grade => $color)<option value="{{ $grade }}" data-color="{{ $color }}" style="color: {{ $color }};" {{ $grade == 'A+' ? 'selected' : '' }}>{{ $grade }}</option>@endforeach</select></label>
+                                        <input type="hidden" name="has_news" value="0" form="journey-item-form" />
+                                        <label class="journey-news-checkbox" style="display: flex; align-items: center; gap: 8px;"><input type="checkbox" name="has_news" value="1" form="journey-item-form" /> ข่าว</label>
                                         <label>Image<input type="text" name="image" form="journey-item-form" class="form-control" /></label>
                                         <label>Note<textarea class="form-control" name="note" form="journey-item-form" rows="4"></textarea></label>
                                     </div>
@@ -142,6 +144,10 @@
                                                     @endforeach
                                                 </select>
                                             </td>
+                                            <td style="white-space: nowrap;">
+                                                <input type="hidden" name="has_news" value="0" form="journey-item-form" />
+                                                <label class="journey-news-checkbox" style="display: flex; align-items: center; gap: 6px; margin: 0;"><input type="checkbox" name="has_news" value="1" form="journey-item-form" {{ $edit_journey_item && $edit_journey_item->has_news ? 'checked' : '' }} /> ข่าว</label>
+                                            </td>
                                             <td colspan="2">
                                                 {{-- <input type="file" name="image" /> --}}
                                                 <input type="text" name="image" form="journey-item-form" class="form-control" value="{{ $edit_journey_item ? $edit_journey_item->image : '' }}" />
@@ -158,7 +164,7 @@
                                             </td>
                                         </tr>
                                         <tr>
-                                            <td colspan="8">
+                                            <td colspan="9">
                                                 <textarea class="form-control" name="note" form="journey-item-form" rows="3">{{ $edit_journey_item ? $edit_journey_item->note : '' }}</textarea>
                                             </td>
                                         </tr>
@@ -168,6 +174,7 @@
                                         <th>Position</th>
                                         <th>Result</th>
                                         <th>Grade</th>
+                                        <th>ข่าว</th>
                                         <th>Image</th>
                                         <th colspan="2">Note</th>
                                         <th></th>
@@ -187,6 +194,7 @@
                                             <td>{!! $item->dposition !!}</td>
                                             <td>{!! $item->dresult_r1 !!}</td>
                                             <td>{!! $item->dgrade !!}</td>
+                                            <td style="color: #22c55e; font-weight: bold;">{{ $item->has_news ? '✓' : '' }}</td>
                                             <td>
                                                 <a href="{{ url('journey/image/'.$select_journey->id.'/'.$item->id) }}" target="_blank">
                                                     <img src="{{ $item->dimage }}" width="50px" title="{{ $item->note }}" />
@@ -229,3 +237,35 @@
         </div>
     </section>
 @endsection
+
+<style>
+    .journey-news-checkbox {
+        width: fit-content;
+        padding: 8px 12px;
+        border: 1px solid #475569;
+        border-radius: 8px;
+        background: #111827;
+        color: #e5e7eb;
+        font-weight: 600;
+        cursor: pointer;
+        transition: border-color .15s ease, background-color .15s ease;
+    }
+
+    .journey-news-checkbox:hover {
+        border-color: #22c55e;
+        background: #17251d;
+    }
+
+    .journey-news-checkbox input[type="checkbox"] {
+        width: 18px;
+        height: 18px;
+        margin: 0;
+        accent-color: #22c55e;
+        cursor: pointer;
+    }
+
+    .journey-news-checkbox:has(input:checked) {
+        border-color: #22c55e;
+        color: #86efac;
+    }
+</style>
