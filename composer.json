@@ -14,9 +14,7 @@
         "laravel/tinker": "^3.0",
         "laravel/ui": "^4.0",
         "league/flysystem-aws-s3-v3": "^3.0",
-        "mongodb/mongodb": "^2.6",
         "onecentlin/laravel-adminer": "^8.0",
-        "rap2hpoutre/fast-excel": "^5.18",
         "rap2hpoutre/laravel-log-viewer": "^3.0"
     },
     "require-dev": {
