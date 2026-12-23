@@ -24,19 +24,18 @@
                     </div>
 
                     @if ($select_journey)
-                        <div class="col-xs-12 col-md-2" style="margin-top: 15px;">
+                        <div class="col-xs-12 col-md-6" style="margin-top: 15px;">
                             <div class="flex flex-wrap gap-2">
                                 <a href="{{ url('calendar/'.$select_journey->id) }}" class="inline-flex items-center rounded-md bg-sky-600 px-3 py-2 text-white hover:bg-sky-500" target="_blank" rel="noopener" aria-label="Calendar" title="Calendar"><span class="fas fa-calendar"></span></a>
                                 <a href="{{ url('journey/chart/'.$select_journey->id) }}" class="inline-flex items-center rounded-md bg-amber-600 px-3 py-2 text-white hover:bg-amber-500" target="_blank" rel="noopener" aria-label="Performance charts" title="Performance charts"><i class="fas fa-chart-line"></i></a>
                                 <a href="{{ url('journey/'.$select_journey->id.'/a-plus') }}" class="inline-flex items-center rounded-md bg-emerald-600 px-3 py-2 text-white hover:bg-emerald-500" target="_blank" rel="noopener" aria-label="A+ setups" title="A+ setups"><span class="font-bold">A+</span></a>
                                 <a href="{{ url('journey/'.$select_journey->id.'/other-setups') }}" class="inline-flex items-center rounded-md bg-violet-600 px-3 py-2 text-white hover:bg-violet-500" target="_blank" rel="noopener" aria-label="Setups other than A+" title="Setups other than A+"><span class="font-bold">> A+</span></a>
                             </div>
-                        </div>
-                        <div class="col-xs-12 col-md-4 flex items-start justify-start text-left" style="margin-top: 15px;">
-                            <div class="space-y-1 text-sm font-semibold text-rose-400">
+                            <div class="space-y-1 text-sm font-semibold text-rose-400" style="margin-top: 10px;">
                                 <p>*** Execution Performance NOT Trading Performance ***</p>
                                 <p>*** Drawdown is just an operating expense ***</p>
                                 <p>*** Missing a setup won't blow your account, but chasing one will. ***</p>
+                                <p>*** System Drawdown / Behavioral Drawdown ***</p>
                             </div>
                         </div>
                         <div class="col-xs-12 col-md-6" style="margin-top: 15px;">
@@ -103,8 +102,15 @@
                                         <label>Result<select class="form-control" name="result_r1" form="journey-item-form" style="color: #15803d; font-weight: bold;" onchange="this.style.color = this.options[this.selectedIndex].dataset.color;"><option value="WIN" data-color="#15803d" style="color: #15803d;" selected>WIN</option><option value="LOSS" data-color="#dc2626" style="color: #dc2626;">LOSS</option></select></label>
                                         @php $grade_colors = ['A+' => '#15803d', 'A' => '#2563eb', 'B' => '#0f766e', 'C' => '#ca8a04', 'D' => '#ea580c', 'F' => '#dc2626']; @endphp
                                         <label>Grade<select name="grade" form="journey-item-form" class="form-control" style="color: #15803d; font-weight: bold;" onchange="this.style.color = this.options[this.selectedIndex].dataset.color;">@foreach ($grade_colors as $grade => $color)<option value="{{ $grade }}" data-color="{{ $color }}" style="color: {{ $color }};" {{ $grade == 'A+' ? 'selected' : '' }}>{{ $grade }}</option>@endforeach</select></label>
+                                        @php $session_colors = ['Asia' => '#8B3A1A', 'London' => '#1E4FA3', 'London & NY' => '#7A1E4A', 'NY' => '#8A7A1E']; @endphp
+                                        <label>Session<select name="entry_session" form="journey-item-form" class="form-control" style="color: #7A1E4A; font-weight: bold;" onchange="this.style.color = this.options[this.selectedIndex].dataset.color;">
+                                            <option value="" data-color="#9ca3af" style="color: #9ca3af;">-- Select session --</option>
+                                            @foreach ($session_colors as $session => $color)
+                                                <option value="{{ $session }}" data-color="{{ $color }}" style="color: {{ $color }};" {{ $session === 'London & NY' ? 'selected' : '' }}>{{ $session }}</option>
+                                            @endforeach
+                                        </select></label>
                                         <input type="hidden" name="has_news" value="0" form="journey-item-form" />
-                                        <label class="journey-news-checkbox" style="display: flex; align-items: center; gap: 8px;"><input type="checkbox" name="has_news" value="1" form="journey-item-form" /> ข่าว</label>
+                                        <label class="journey-news-checkbox" style="display: flex; align-items: center; gap: 8px;"><input type="checkbox" name="has_news" value="1" form="journey-item-form" /> News</label>
                                         <label>Image<input type="text" name="image" form="journey-item-form" class="form-control" /></label>
                                         <label>Note<textarea class="form-control" name="note" form="journey-item-form" rows="4"></textarea></label>
                                     </div>
@@ -133,7 +139,7 @@
                                                     <option value="LOSS" data-color="#dc2626" style="color: #dc2626;" {{ $edit_journey_item && $edit_journey_item->result_r1 == 'LOSS' ? 'selected' : '' }}>LOSS</option>
                                                 </select>
                                             </td>
-                                            <td colspan="2">
+                                            <td>
                                                 @php
                                                     $grade_colors = ['A+' => '#15803d', 'A' => '#2563eb', 'B' => '#0f766e', 'C' => '#ca8a04', 'D' => '#ea580c', 'F' => '#dc2626'];
                                                     $current_grade = $edit_journey_item && isset($grade_colors[$edit_journey_item->grade]) ? $edit_journey_item->grade : 'A+';
@@ -144,14 +150,31 @@
                                                     @endforeach
                                                 </select>
                                             </td>
+                                            @php
+                                                $session_colors = ['Asia' => '#8B3A1A', 'London' => '#1E4FA3', 'London & NY' => '#7A1E4A', 'NY' => '#8A7A1E'];
+                                                $current_session = $edit_journey_item->entry_session === 'London + NY'
+                                                    ? 'London & NY'
+                                                    : $edit_journey_item->entry_session;
+                                                $current_session = $current_session ?: 'London & NY';
+                                                $session_color = $session_colors[$current_session] ?? '#9ca3af';
+                                            @endphp
+                                            <td style="min-width: 130px;">
+                                                <select name="entry_session" form="journey-item-form" class="form-control" style="color: {{ $session_color }}; font-weight: bold;" onchange="this.style.color = this.options[this.selectedIndex].dataset.color;">
+                                                    <option value="" data-color="#9ca3af" style="color: #9ca3af;" {{ $current_session === '' ? 'selected' : '' }}>-- Select session --</option>
+                                                    @foreach ($session_colors as $session => $color)
+                                                        <option value="{{ $session }}" data-color="{{ $color }}" style="color: {{ $color }};" {{ $current_session === $session ? 'selected' : '' }}>{{ $session }}</option>
+                                                    @endforeach
+                                                </select>
+                                            </td>
                                             <td style="white-space: nowrap;">
                                                 <input type="hidden" name="has_news" value="0" form="journey-item-form" />
-                                                <label class="journey-news-checkbox" style="display: flex; align-items: center; gap: 6px; margin: 0;"><input type="checkbox" name="has_news" value="1" form="journey-item-form" {{ $edit_journey_item && $edit_journey_item->has_news ? 'checked' : '' }} /> ข่าว</label>
+                                                <label class="journey-news-checkbox" style="display: flex; align-items: center; gap: 6px; margin: 0;"><input type="checkbox" name="has_news" value="1" form="journey-item-form" {{ $edit_journey_item && $edit_journey_item->has_news ? 'checked' : '' }} /> News</label>
                                             </td>
                                             <td colspan="2">
                                                 {{-- <input type="file" name="image" /> --}}
                                                 <input type="text" name="image" form="journey-item-form" class="form-control" value="{{ $edit_journey_item ? $edit_journey_item->image : '' }}" />
                                             </td>
+                                            <td></td>
                                             <td style="white-space: nowrap;">
                                                 <button type="submit" form="journey-item-form" class="btn btn-primary">
                                                     <span class="fas fa-save"></span>
@@ -164,7 +187,7 @@
                                             </td>
                                         </tr>
                                         <tr>
-                                            <td colspan="9">
+                                            <td colspan="10">
                                                 <textarea class="form-control" name="note" form="journey-item-form" rows="3">{{ $edit_journey_item ? $edit_journey_item->note : '' }}</textarea>
                                             </td>
                                         </tr>
@@ -174,7 +197,8 @@
                                         <th>Position</th>
                                         <th>Result</th>
                                         <th>Grade</th>
-                                        <th>ข่าว</th>
+                                        <th>Session</th>
+                                        <th>News</th>
                                         <th>Image</th>
                                         <th colspan="2">Note</th>
                                         <th></th>
@@ -194,6 +218,7 @@
                                             <td>{!! $item->dposition !!}</td>
                                             <td>{!! $item->dresult_r1 !!}</td>
                                             <td>{!! $item->dgrade !!}</td>
+                                            <td>{!! $item->dentry_session !!}</td>
                                             <td style="color: #22c55e; font-weight: bold;">{{ $item->has_news ? '✓' : '' }}</td>
                                             <td>
                                                 <a href="{{ url('journey/image/'.$select_journey->id.'/'.$item->id) }}" target="_blank">

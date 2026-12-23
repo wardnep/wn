@@ -14,6 +14,11 @@ return [
     |
     */
 
+    'mongodb' => [
+        'uri' => env('MONGODB_URI'),
+        'database' => env('MONGODB_DATABASE'),
+    ],
+
     'mailgun' => [
         'domain' => env('MAILGUN_DOMAIN'),
         'secret' => env('MAILGUN_SECRET'),

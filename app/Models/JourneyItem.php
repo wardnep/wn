@@ -38,13 +38,15 @@ class JourneyItem extends Model
             $color = '#8B3A1A';
         } else if ($this->entry_session == 'London') {
             $color = '#1E4FA3';
-        } else if ($this->entry_session == 'London + NY') {
+        } else if ($this->entry_session == 'London + NY' || $this->entry_session == 'London & NY') {
             $color = '#7A1E4A';
         } else if ($this->entry_session == 'NY') {
             $color = '#8A7A1E';
         }
 
-        return "<font color=\"$color\">$this->entry_session</font>";
+        $session = $this->entry_session == 'London + NY' ? 'London & NY' : $this->entry_session;
+
+        return '<span style="color: '.$color.'">'.e($session).'</span>';
     }
 
     public function getDExitSessionAttribute()
@@ -54,7 +56,7 @@ class JourneyItem extends Model
             $color = '#8B3A1A';
         } else if ($this->exit_session == 'London') {
             $color = '#1E4FA3';
-        } else if ($this->exit_session == 'London + NY') {
+        } else if ($this->exit_session == 'London + NY' || $this->exit_session == 'London & NY') {
             $color = '#7A1E4A';
         } else if ($this->exit_session == 'NY') {
             $color = '#8A7A1E';
