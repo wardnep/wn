@@ -13,6 +13,7 @@ class ExportApiAccessLogs extends Command
 {
     protected $signature = 'api-logs:export
         {--months=1 : Number of months to include}
+        {--extend-from= : Existing .xlsx export for the most recent month to include without querying it again}
         {--output= : Output .xlsx path (defaults to storage/app)}';
 
     protected $description = 'Export API access log counts by authentication ID and pathname from MongoDB';
@@ -39,23 +40,51 @@ class ExportApiAccessLogs extends Command
         $months = max(1, (int) $this->option('months'));
         $since = CarbonImmutable::now('UTC')->subMonths($months);
         $until = CarbonImmutable::now('UTC');
+        $queryUntil = $until;
         $spinnerPid = null;
 
         try {
-            $client = new Client($uri);
-
-            $collection = $client->selectCollection($database, 'api_access_logs');
             $rowsByKey = [];
+
+            if ($sourcePath = $this->option('extend-from')) {
+                $sourcePath = is_file($sourcePath) ? $sourcePath : base_path($sourcePath);
+                if (! is_file($sourcePath)) {
+                    $this->error('Existing export file not found: '.$sourcePath);
+                    return self::FAILURE;
+                }
+                if ($months < 2) {
+                    $this->error('--extend-from requires --months=2 or more.');
+                    return self::FAILURE;
+                }
+
+                foreach ((new FastExcel())->importLazy($sourcePath) as $record) {
+                    $id = (string) ($record['apiauthenticationsid'] ?? '');
+                    $pathname = (string) ($record['pathname'] ?? '');
+                    $key = json_encode([$id, $pathname]);
+                    $rowsByKey[$key] = [
+                        'apiauthenticationsid' => $id,
+                        'pathname' => $pathname,
+                        'count' => (int) ($record['count'] ?? 0),
+                    ];
+                }
+
+                // The existing file contains the most recent month. Query only the older range.
+                $queryUntil = $until->subMonth();
+                $this->line('Loaded '.count($rowsByKey).' grouped rows from the existing recent-month export.');
+            }
+
+            $client = new Client($uri);
+            $collection = $client->selectCollection($database, 'api_access_logs');
             $batchDays = 1;
-            $totalBatches = (int) ceil($since->diffInDays($until) / $batchDays);
+            $totalBatches = (int) ceil($since->diffInDays($queryUntil) / $batchDays);
             $batchNumber = 0;
             $chunkStart = $since;
 
-            while ($chunkStart->lessThan($until)) {
+            while ($chunkStart->lessThan($queryUntil)) {
                 $batchNumber++;
                 $chunkEnd = $chunkStart->addDays($batchDays);
-                if ($chunkEnd->greaterThan($until)) {
-                    $chunkEnd = $until;
+                if ($chunkEnd->greaterThan($queryUntil)) {
+                    $chunkEnd = $queryUntil;
                 }
 
                 $spinnerPid = $this->startSpinner("Aggregating batch {$batchNumber}/{$totalBatches}");
